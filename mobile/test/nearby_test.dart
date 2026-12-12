@@ -618,6 +618,10 @@ void main() {
       expect(repo.requests.last.verification, 'UNVERIFIED');
       await _choose(tester, 'Search radius', '1.0 km');
       expect(repo.requests.last.radiusMeters, 1000);
+      await _choose(tester, 'Search radius', '50.0 km');
+      expect(repo.requests.last.radiusMeters, 50000);
+      await _choose(tester, 'Search radius', '100.0 km');
+      expect(repo.requests.last.radiusMeters, 100000);
       await tester.ensureVisible(find.text('Clear all filters'));
       await tester.tap(find.text('Clear all filters'));
       await tester.pumpAndSettle();

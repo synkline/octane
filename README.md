@@ -8,6 +8,8 @@ The bounded Phase 9 OpenStreetMap importer remains. The real Nerul import added 
 
 Existing public station Details, complete fuel availability, report history, photographic galleries and Profile contribution histories remain. Map/Nearby/history open Details; Details reuses map handoff and report workflows. Guests browse publicly; personal contributions require a verified user JWT. Known offerings start UNKNOWN. Unknown offerings are explained, do not match specific fuel filters and cannot receive an unestablished-fuel report.
 
+Nearby search offers 50 km and 100 km radii, up to the backend's configured maximum (100 km by default). The default radius is still 5 km, and results remain limited to the Nerul pilot area. The map's empty-results card can be dismissed.
+
 Current evidence: [Phase 10 implementation](PHASE_10_IMPLEMENTATION.md) and [mandatory Phase 10.5 testing plan](PHASE_10_5_TESTING_PLAN.md). [Phase 9](PHASE_9_IMPLEMENTATION.md), the [real OSM import report](OSM_NERUL_IMPORT_REPORT.md) and earlier implementation reports remain historical records. Current scope: [project context](PROJECT_CONTEXT.md) and [roadmap](PROJECT_PROGRESS_AND_ROADMAP.md). Physical acceptance for Phases 5.5–10 remains pending where recorded, alongside the [Nerul checklist](NERUL_PHYSICAL_ACCEPTANCE_CHECKLIST.md).
 
 ## Local setup

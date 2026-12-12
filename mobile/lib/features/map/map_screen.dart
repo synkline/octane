@@ -198,11 +198,9 @@ class _MapScreenState extends ConsumerState<MapScreen> {
             action: 'Try again',
             onPressed: () => ref.read(mapControllerProvider.notifier).load(),
           ),
-        if (
-          data != null &&
-          data.nearby.stations.isEmpty &&
-          !_noStationsCardDismissed
-        )
+        if (data != null &&
+            data.nearby.stations.isEmpty &&
+            !_noStationsCardDismissed)
           _StatusCard(
             icon: Icons.local_gas_station_outlined,
             message: 'No fuel stations found nearby.',

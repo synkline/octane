@@ -67,3 +67,6 @@ Thumbs.db
 
 # Local stabilization database backups and verification outputs
 .local/
+
+# JavaScript dependency caches
+node_modules/

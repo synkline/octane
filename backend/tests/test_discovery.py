@@ -180,9 +180,12 @@ async def test_distance_ties_limits_scope_and_no_n_plus_one(discovery):
         event.remove(discovery["engine"].sync_engine, "before_cursor_execute", capture)
     near = await discovery["get"](radius_m=100)
     assert {s["id"] for s in near["stations"]} == {discovery["a"], discovery["b"]}
-    wide = await discovery["get"](radius_m=50000)
-    assert discovery["outside"] not in {s["id"] for s in wide["stations"]}
-    assert [s["distance_m"] for s in wide["stations"]] == sorted(s["distance_m"] for s in wide["stations"])
+    for radius in (50000, 50001, 100000):
+        wide = await discovery["get"](radius_m=radius)
+        assert wide["radius_m"] == radius
+        assert wide["max_radius_m"] == 100000
+        assert discovery["outside"] not in {s["id"] for s in wide["stations"]}
+        assert [s["distance_m"] for s in wide["stations"]] == sorted(s["distance_m"] for s in wide["stations"])
     assert not (await discovery["get"](latitude=0, longitude=0))["stations"]
 
 
