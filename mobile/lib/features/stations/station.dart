@@ -141,7 +141,7 @@ class NearbyStations {
     this.freshMinutes = 30,
     this.recentHours = 2,
     this.staleHours = 6,
-    this.maxRadiusMeters = 50000,
+    this.maxRadiusMeters = 100000,
     this.defaultRadiusMeters = 5000,
   });
 
@@ -174,7 +174,7 @@ class NearbyStations {
         (json['freshness_policy']?['recent_hours'] as num?)?.toInt() ?? 2,
     staleHours:
         (json['freshness_policy']?['stale_hours'] as num?)?.toInt() ?? 6,
-    maxRadiusMeters: (json['max_radius_m'] as num?)?.toDouble() ?? 50000,
+    maxRadiusMeters: (json['max_radius_m'] as num?)?.toDouble() ?? 100000,
     defaultRadiusMeters: (json['default_radius_m'] as num?)?.toDouble() ?? 5000,
     stations: (json['stations'] as List<dynamic>)
         .map((station) => FuelStation.fromJson(station as Map<String, dynamic>))

@@ -38,7 +38,7 @@ class NearbyStationsResponse(BaseModel):
     has_more: bool = False
     evaluated_at: datetime | None = None
     freshness_policy: dict[str, int] = Field(default_factory=dict)
-    max_radius_m: float = 50000
+    max_radius_m: float = 100000
     default_radius_m: float = 5000
 
 

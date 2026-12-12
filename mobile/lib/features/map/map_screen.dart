@@ -48,6 +48,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   bool _styleReady = false;
   FuelStation? _focusedStation;
   bool _focusOpened = false;
+  bool _noStationsCardDismissed = false;
 
   @override
   void initState() {
@@ -197,12 +198,17 @@ class _MapScreenState extends ConsumerState<MapScreen> {
             action: 'Try again',
             onPressed: () => ref.read(mapControllerProvider.notifier).load(),
           ),
-        if (data != null && data.nearby.stations.isEmpty)
+        if (
+          data != null &&
+          data.nearby.stations.isEmpty &&
+          !_noStationsCardDismissed
+        )
           _StatusCard(
             icon: Icons.local_gas_station_outlined,
             message: 'No fuel stations found nearby.',
             action: 'Refresh',
             onPressed: () => ref.read(mapControllerProvider.notifier).load(),
+            onClose: () => setState(() => _noStationsCardDismissed = true),
           ),
         const Positioned(
           bottom: 28,
@@ -262,29 +268,45 @@ class _StatusCard extends StatelessWidget {
     required this.message,
     required this.action,
     required this.onPressed,
+    this.onClose,
   });
   final IconData icon;
   final String message;
   final String action;
   final VoidCallback onPressed;
+  final VoidCallback? onClose;
 
   @override
   Widget build(BuildContext context) => Center(
     child: Card(
       margin: const EdgeInsets.all(24),
       color: AppColors.darkSurface,
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 36, color: AppColors.primary),
-            const SizedBox(height: 12),
-            Text(message, textAlign: TextAlign.center),
-            const SizedBox(height: 12),
-            FilledButton(onPressed: onPressed, child: Text(action)),
-          ],
-        ),
+      child: Stack(
+        children: [
+          Padding(
+            padding: EdgeInsets.fromLTRB(20, 20, onClose == null ? 20 : 52, 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, size: 36, color: AppColors.primary),
+                const SizedBox(height: 12),
+                Text(message, textAlign: TextAlign.center),
+                const SizedBox(height: 12),
+                FilledButton(onPressed: onPressed, child: Text(action)),
+              ],
+            ),
+          ),
+          if (onClose != null)
+            Positioned(
+              top: 2,
+              right: 2,
+              child: IconButton(
+                tooltip: 'Close',
+                onPressed: onClose,
+                icon: const Icon(Icons.close),
+              ),
+            ),
+        ],
       ),
     ),
   );

@@ -18,7 +18,7 @@ NOW = datetime(2026, 12, 10, 10, tzinfo=timezone.utc)
 
 @pytest.mark.parametrize("params", [
     {"latitude": "nan"}, {"latitude": "inf"}, {"longitude": "-inf"},
-    {"radius_m": 0}, {"radius_m": -1}, {"radius_m": 50001}, {"radius_m": "nan"},
+    {"radius_m": 0}, {"radius_m": -1}, {"radius_m": 100001}, {"radius_m": "nan"},
     {"radius_m": "inf"}, {"q": "x" * 201}, {"fuel_type_id": "bad"},
     {"fuel_type_ids": "bad"}, {"availability_status": "FRESH"},
     {"verification": "COMMUNITY_ADDED"}, {"sort": "name"},
@@ -217,7 +217,7 @@ async def test_configurable_policy_uses_same_cutoff_for_filter_and_metadata(disc
     assert fuel["freshness"] == "FRESH"
     catalog = (await discovery["client"].get("/api/v1/fuel-types")).json()
     assert catalog["discovery_policy"]["fresh_minutes"] == 60
-    assert catalog["discovery_policy"]["max_radius_m"] == 50000
+    assert catalog["discovery_policy"]["max_radius_m"] == 100000
 
 
 async def test_created_station_and_new_report_are_discoverable_to_guests(station_api):

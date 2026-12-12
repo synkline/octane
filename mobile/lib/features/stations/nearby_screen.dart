@@ -65,6 +65,8 @@ class _NearbyScreenState extends ConsumerState<NearbyScreen> {
             5000,
             filters.radiusMeters,
             if (maxRadius != null && maxRadius >= 10000) 10000,
+            if (maxRadius != null && maxRadius >= 50000) 50000,
+            if (maxRadius != null && maxRadius >= 100000) 100000,
           }.where((r) => maxRadius == null || r <= maxRadius).toList()
           ..sort();
     return Scaffold(
@@ -403,7 +405,8 @@ class _NearbyScreenState extends ConsumerState<NearbyScreen> {
                   ),
                 ),
               ),
-              if (fuels.isEmpty) const Text('Fuel offerings have not yet been established.'),
+              if (fuels.isEmpty)
+                const Text('Fuel offerings have not yet been established.'),
               if (selected.isEmpty && fuels.length > 3)
                 Text('+${fuels.length - 3} more fuels in details'),
               Align(

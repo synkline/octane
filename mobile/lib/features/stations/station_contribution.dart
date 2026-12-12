@@ -59,7 +59,7 @@ class FuelCatalog {
     required this.fuels,
     required this.policy,
     this.defaultRadiusMeters = 5000,
-    this.maxRadiusMeters = 50000,
+    this.maxRadiusMeters = 100000,
   });
   final List<CatalogFuel> fuels;
   final StationCreationPolicy policy;
@@ -70,7 +70,7 @@ class FuelCatalog {
         5000,
     maxRadiusMeters:
         (json['discovery_policy']?['max_radius_m'] as num?)?.toDouble() ??
-        50000,
+        100000,
     fuels:
         (json['fuel_types'] as List)
             .map((f) => CatalogFuel.fromJson(f as Map<String, dynamic>))

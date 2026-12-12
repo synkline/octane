@@ -58,7 +58,7 @@ class Settings(BaseSettings):
     # Per-user accidental-repeat guard.
     DUPLICATE_REPORT_WINDOW_MINUTES: int = 5
     DEFAULT_SEARCH_RADIUS_M: float = Field(default=DEFAULT_SEARCH_RADIUS_M, gt=0, allow_inf_nan=False)
-    MAX_SEARCH_RADIUS_M: float = Field(default=50000.0, gt=0, allow_inf_nan=False)
+    MAX_SEARCH_RADIUS_M: float = Field(default=100000.0, gt=0, allow_inf_nan=False)
     MAX_ACCEPTABLE_GPS_ACCURACY_M: float = DEFAULT_MAX_ACCEPTABLE_GPS_ACCURACY_M
 
     # Station contribution policy is independent of availability-report rules.
